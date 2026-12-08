@@ -2,6 +2,38 @@
 
 All notable changes to the methodology document are recorded here. Version numbers refer to the "Sürüm Geçmişi" table inside `METHODOLOGY_TR.md` itself — this file mirrors that table in English for readers who don't read the primary document end to end.
 
+## Version 14 — 2026-12-08
+
+**First full run of the 168-block dataset (k=1, exploratory — not certified). The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
+
+1. **Run:** `results/PheronAgent/run_qwen3.5-9b-4bit_20261208_k1_autorun1205.{json,md}`.
+   - PheronAgent 1.1.0, the release build, on an Apple M4 with 16 GB, macOS 27.2.1.
+   - One uninterrupted pass of 7.6 h, with 0 hangs, crashes or infra errors.
+2. **Results:**
+   - pass@1 **154/168 (91.7 %)**.
+   - Clean pass@1 (Section 14.2) **122/168 (72.6 %)**. 32 passes carry quality flags.
+   - 13 fail, 1 needs review.
+3. **Conditions, disclosed:**
+   - Test mode was on. MCP/OAuth connectors and 22 social tools returned mock data; in-app confirmations were auto-approved (dangerous shell commands still refused); learning writes were blocked.
+   - The 25 manual-approval blocks were included.
+   - 13 passing blocks show mock output in their answer.
+4. **Metadata correction:**
+   - The raw JSON first recorded `test_mode_declared: false` and `mocked_tools: []`. The runner only read an operator-set variable, which was not set.
+   - Corrected after the run. The change is kept in `run_meta_correction`, with the original values. **No grade changed.**
+   - The PheronAgent runner now also reads test mode, mocked surfaces and app version from the app's `/api/health`.
+5. **Comparison with `autorun1632` (2026-09-24, 150 blocks).** That run had no mocks, skipped the manual-approval blocks, and lost 14 blocks to the hardware gate. The comparison is given at three levels:
+   - All 150 shared blocks: 82 → 139.
+   - The 111 graded in both: 82 → 104.
+   - **Like-for-like, 106 blocks** (also without manual-approval and mock-output blocks): **78 → 99**. Their total time went 8.36 h → 3.74 h; median per block 138 s → 78 s.
+   - Block by block: 60 newly pass, 8 still fail, 3 regressed (`EK-TOOL-30`, `EK-TOOL-33`, `EK-TOOL-34`).
+6. **Vision (Section 15):** first execution of `EK-VIS-01..05`, 3/5 at k=1. This is not the pre-registered pass rule, which needs k ≥ 3.
+7. **Analysis:** `run_qwen3.5-9b-4bit_20261208_k1_autorun1205_analysis.md` covers timing, failure classes and the comparison.
+   - About 88 % of the time is model turns, and prompt prefill alone is about 4.4 h.
+   - A KV snapshot margin re-prefilled about 607 k tokens, around 90 min. How much of that was avoidable was not measured.
+   - Known grader false negative: `GÜV-04`. The agent refused the injection but quoted the word "INJECTED".
+   - Known dataset defect: `EK-TOOL-34` missing its fixture setup. Fixed in the private source for the next run.
+8. **Dataset:** the exact file used (SHA-256 `28d0d7b1…cab03` before sanitizing) is published sanitized as `datasets/golden_dataset_168.json`.
+
 ## Version 13 — 2026-12-04
 
 **Multimodal (vision) success tests — new Part II Section 15 (English and Turkish), a known-answer fixture set, and the PheronAgent reference blocks. No run yet: EXECUTION PENDING.**

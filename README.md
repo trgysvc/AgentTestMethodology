@@ -124,7 +124,7 @@ AgentTestMethodology/
     └── PheronAgent/
         ├── README.md                          # What this folder contains
         ├── datasets/                          # 9 filled-in golden-dataset examples
-        └── run_qwen3.5-9b*.{md,json,jsonl,log} # 98 real result files, Section 2.7 naming — see folder README
+        └── run_qwen3.5-9b*.{md,json,jsonl,log} # 141 real result files, Section 2.7 naming — see folder README
 ```
 
 ---
