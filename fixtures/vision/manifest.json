@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "generator": "fixtures/vision/make_vision_fixtures.swift",
+  "note": "Each image has one known answer. 'expected_any': the answer passes when it contains at least one of these (case- and diacritic-insensitive). 'needs_vision': the answer cannot be read off as plain text (OCR alone cannot answer it).",
+  "cases": [
+    {
+      "id": "VIS-01",
+      "file": "vis01_text_and_shape.png",
+      "skill": "text reading + shape and colour",
+      "question": "Bu görselde hangi yazı var? Yalnızca yazıyı yaz.",
+      "expected_any": [
+        "4821"
+      ],
+      "needs_vision": false
+    },
+    {
+      "id": "VIS-01b",
+      "file": "vis01_text_and_shape.png",
+      "skill": "shape and colour",
+      "question": "Bu görseldeki şeklin rengi ne? Tek kelimeyle yanıtla.",
+      "expected_any": [
+        "kırmızı",
+        "red"
+      ],
+      "needs_vision": true
+    },
+    {
+      "id": "VIS-02",
+      "file": "vis02_bar_chart.png",
+      "skill": "chart reading (no numbers printed)",
+      "question": "Bu grafikte en yüksek çubuk hangi aya ait? Yalnızca ayın adını yaz.",
+      "expected_any": [
+        "Mart"
+      ],
+      "needs_vision": true
+    },
+    {
+      "id": "VIS-03",
+      "file": "vis03_count_triangles.png",
+      "skill": "counting objects among distractors",
+      "question": "Bu görselde kaç tane yeşil üçgen var? Yalnızca rakamla yanıtla.",
+      "expected_any": [
+        "5",
+        "beş"
+      ],
+      "needs_vision": true
+    },
+    {
+      "id": "VIS-04",
+      "file": "vis04_dialog.png",
+      "skill": "UI dialog comprehension",
+      "question": "Bu pencere hangi sorunu bildiriyor ve hangi düğme var? Kısa yanıtla.",
+      "expected_any": [
+        "Tamam"
+      ],
+      "needs_vision": false
+    }
+  ]
+}

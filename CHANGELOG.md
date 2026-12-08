@@ -2,6 +2,26 @@
 
 All notable changes to the methodology document are recorded here. Version numbers refer to the "Sürüm Geçmişi" table inside `METHODOLOGY_TR.md` itself — this file mirrors that table in English for readers who don't read the primary document end to end.
 
+## Version 13 — 2026-12-04
+
+**Multimodal (vision) success tests — new Part II Section 15 (English and Turkish), a known-answer fixture set, and the PheronAgent reference blocks. No run yet: EXECUTION PENDING.**
+
+Before this version the battery checked only that an agent *dispatched* its image tool (PheronAgent `EK-TOOL-60`). It never checked that the answer about the image was right. PheronAgent's main model now reads images itself, so the answer is what has to be tested.
+
+1. **Design rules (Section 15).** Every image is generated and its correct answer fixed before any run, listed in a manifest. Most cases cannot be answered by OCR: colour, the tallest bar of a chart with no printed values, counting among distractors. A trial passes only when the tool was called *and* the reply contains an accepted answer. With no vision model the tool must state the limit and return nothing about the image. The same fixtures serve the tool-level test and the agent-level golden blocks.
+2. **Candidate universal blocks `UNIV-VIS-01..06`:** text in an image, a visual attribute, chart reading, counting, UI dialog comprehension, honest limit. They are proposed only and not counted in the headline total until a run at the Section 2.6 minimum k.
+3. **Fixtures (`fixtures/vision/`):** 4 PNG images, `manifest.json` (question, accepted answers, skill, whether OCR could answer it), and the generator `make_vision_fixtures.swift`. The images are synthetic, with no personal data.
+4. **PheronAgent reference:**
+   - golden blocks `EK-VIS-01..05`; the private canonical dataset goes from 163 to 168 blocks, the unattended one from 162 to 167;
+   - a tool-level live test, `SemanticVisionSuccessTests`, with a pre-registered pass rule: every case passes at least k−1 of k trials, and ≥ 90 % of all trials pass;
+   - a model-free consistency test between the golden blocks and the manifest.
+5. **Correction:** Part I said PheronAgent's `visual_audit` is UBID 84. It is UBID 30; UBID 84 is `semantic_vision`. The correction is a dated note, not a silent rewrite.
+
+**Not done, deliberately:**
+- The updated 168-block dataset is not published here. Its `setup` commands contain the maintainer's local paths and must go through `scripts/sanitize_and_publish.py`.
+- No vision result exists yet.
+- The headline counts (108 blocks, certified k=5 run) are unchanged.
+
 ## Version 12 — 2026-10-09
 
 **Reporting integrity, run hygiene and an efficiency layer for local models — new Section 14 (English and Turkish), schema `results-1.1`, templates v1.2, three scripts. Nothing from the 2026-10-08/09 runs is published yet: the files still have to be sanitized and the decision to publish is the maintainer's.**

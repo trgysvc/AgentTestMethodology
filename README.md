@@ -113,6 +113,8 @@ AgentTestMethodology/
 ├── templates/
 │   ├── BLANK_TEST_BLOCK.template.md   # Empty test block — fill in for your agent
 │   └── golden_dataset.template.json   # Golden dataset schema
+├── fixtures/
+│   └── vision/                        # Known-answer images + manifest.json + generator for the vision success tests (Section 15)
 ├── scripts/
 │   ├── sanitize_and_publish.py        # Sync + sanitize a result file from the private source repo
 │   ├── test_sanitize.py               # Self-test of the sanitizer with fake values
