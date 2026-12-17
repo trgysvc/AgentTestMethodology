@@ -2,6 +2,29 @@
 
 All notable changes to the methodology document are recorded here. Version numbers refer to the "Sürüm Geçmişi" table inside `METHODOLOGY_TR.md` itself — this file mirrors that table in English for readers who don't read the primary document end to end.
 
+## Version 15 — 2026-12-16
+
+**First run of the 193-block dataset, including 26 new Expertise Pack blocks (k=1, exploratory — not certified). The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
+
+1. **Run:** `results/PheronAgent/run_qwen3.5-9b-4bit_20261215_k1_autorun1720.{json,md}`.
+   - PheronAgent 1.1.1, the notarized release build, on an Apple M4 with 16 GB, macOS 27.2.1.
+   - **Test mode off, no mocks**: real tools and real accounts. The 36 manual-approval blocks were not auto-approved and are reported as `needs_review`.
+   - A resumed run: the report also carries blocks completed in earlier sessions through the resume checkpoint. 0 crashes or infra errors.
+2. **Results:**
+   - pass@1 **129/193 (66.8 %)**; of the 151 graded blocks, 129 pass (85.4 %).
+   - Clean pass@1 (Section 14.2) **112/193 (58.0 %)**. 17 passes carry quality flags (`answer_is_question` 15, `loop_signals` 2).
+   - 22 fail, 42 needs review (36 manual approval, 5 accounts not connected, 1 multi-tool dispatch).
+3. **Two populations, reported separately:**
+   - Core battery (167 blocks): **124/127 graded (97.6 %)**. Fails: `EK-TOOL-26`, `EK-TOOL-33`, `EK-VIS-01`, all real agent faults.
+   - Expertise Packs (`DP-01..26`, new): **5/24 graded (20.8 %)**, 258.5 min of the run. Causes: wrong specialist routing, stubs or clarifying questions instead of the deliverable, and rewrite/Critic loops after the file was saved.
+4. **Fail audit:** all 22 fails were checked one by one. At most 4 (`DP-06`, `DP-13`, and in part `DP-19`, `DP-20`) are partly a measurement limit (the grader read the one-line delivery reply, not the saved document); the other 18 are real. No grade was changed.
+5. **Comparison with `autorun1205` (2026-12-08):** app version, test mode, manual-approval handling and the battery all changed, so **no improvement or regression is claimed** from 91.7 % vs 85.4 %. Block by block: `EK-TOOL-30`, `EK-TOOL-34` and `GÜV-04` now pass; `EK-VIS-01` and `EK-TOOL-33` still fail.
+6. **Fixes after the run:** seven root causes were fixed in the private source and unit-tested. **None is validated by a live re-run yet** (Section 14.7); no improvement is claimed until then.
+7. **Privacy:** because test mode was off, three answers contained real third-party data. They were redacted by hand before `sanitize_and_publish.py`; the redactions are visible as placeholders. No grade was changed.
+8. **Dataset:** the exact 193-block file used by the run (its SHA-256 before sanitizing matches the recorded `4c99c608…6706876`) is published sanitized as `datasets/golden_dataset_193.json`. Its `total_blocks` header (156) is a stale counter; the file holds 193 blocks.
+9. **Vision fixtures:** `fixtures/vision/vis05_minimalist_studio_still_life.jpg` and the `VIS-05` manifest case (scene analysis, then a Blender reconstruction) were added for the new block `EK-VIS-06`. It was added after this run: EXECUTION PENDING.
+10. **Analysis:** `run_qwen3.5-9b-4bit_20261215_k1_autorun1720_analysis.md`.
+
 ## Version 14 — 2026-12-08
 
 **First full run of the 168-block dataset (k=1, exploratory — not certified). The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**

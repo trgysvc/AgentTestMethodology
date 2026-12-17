@@ -54,6 +54,22 @@
         "Tamam"
       ],
       "needs_vision": false
+    },
+    {
+      "id": "VIS-05",
+      "file": "vis05_minimalist_studio_still_life.jpg",
+      "skill": "scene analysis + Blender reconstruction",
+      "question": "Sahnedeki 3 objenin konumlarını, boyut oranlarını, materyallerini (mat/metalik), renklerini ve ışığı çıkar. Ardından aynı kompozisyonu Blender'da temel geometriler ve uygun materyallerle kurup stüdyo ışığıyla PNG olarak render al.",
+      "expected_any": [
+        "kupa",
+        "küre",
+        "vazo",
+        "terakota",
+        "pirinç",
+        "yeşil"
+      ],
+      "needs_vision": true,
+      "scene_notes": "3 objects on warm oak tabletop: matte terracotta mug (left), brushed metallic brass/gold sphere on dark stone plinth (center-front), tall matte sage-green ceramic cylinder vase (right-back); soft upper-left studio key light."
     }
   ]
 }
