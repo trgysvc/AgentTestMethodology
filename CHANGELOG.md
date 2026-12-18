@@ -2,6 +2,22 @@
 
 All notable changes to the methodology document are recorded here. Version numbers refer to the "Sürüm Geçmişi" table inside `METHODOLOGY_TR.md` itself — this file mirrors that table in English for readers who don't read the primary document end to end.
 
+## Version 16 — 2026-12-18
+
+**First published run of the 194-block dataset (k=1, exploratory — not certified). Its main finding is a defect: documents saved half-finished, two of them graded `pass`. The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
+
+1. **Run:** `results/PheronAgent/run_qwen3.5-9b-4bit_20261218_k1_autorun0008.{json,md}`. PheronAgent 1.1.1 notarized archive, Apple M4 16 GB, macOS 27.3, test mode off, no mocks, 7.1 h.
+2. **Results:** pass@1 **130/194 (67.0 %)**; graded 130/153 (85.0 %); clean pass@1 (Section 14.2) **111/194 (57.2 %)**; 23 fail, 41 needs review.
+   - Core battery (168 blocks): **121/128 graded (94.5 %)**.
+   - Expertise Packs (26 blocks): **9/25 graded (36.0 %)**.
+3. **Main finding:** seven blocks left an incomplete file on disk (`DP-02`, `DP-09`, `DP-12`, `DP-17`, `DP-18`, `DP-22`, `REAL-07`). Causes: the model ended its turn in the middle of a text and the app trusted the engine's stop reason, or the parser shortened a complete text. `DP-02` and `REAL-07` were graded `pass`.
+4. **Grader error, disclosed:** `DP-23` is a false fail (Turkish lower-casing of `PRISMA`). No grade was changed.
+5. **Comparison:** none claimed. An unpublished run of the same 194 blocks one day earlier, with a previous build, had 136 passes; it is named in the analysis so that this run is not read as the better of two.
+6. **Fixes after the run** are unit-tested but **not validated by a golden run yet** (Section 14.7).
+7. **Privacy:** nine answers with personal data were redacted by hand before `sanitize_and_publish.py`.
+8. **Dataset:** `datasets/golden_dataset_194.json`, the 193 blocks plus `EK-VIS-06`; its SHA-256 before sanitizing matches the run. `EK-VIS-06` was executed here for the first time in a published run and failed.
+9. **Analysis:** `run_qwen3.5-9b-4bit_20261218_k1_autorun0008_analysis.md`.
+
 ## Version 15 — 2026-12-16
 
 **First run of the 193-block dataset, including 26 new Expertise Pack blocks (k=1, exploratory — not certified). The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
