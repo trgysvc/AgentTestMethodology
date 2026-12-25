@@ -2,6 +2,18 @@
 
 All notable changes to the methodology document are recorded here. Version numbers refer to the "Sürüm Geçmişi" table inside `METHODOLOGY_TR.md` itself — this file mirrors that table in English for readers who don't read the primary document end to end.
 
+## Version 17 — 2026-12-24
+
+**194-block exploratory run (`autorun1250`) with Expertise Packs jumping from 36.0 % to 65.4 % graded pass rate and zero hallucinated passes. The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
+
+1. **Run:** `results/PheronAgent/run_qwen3.5-9b-4bit_20261224_k1_autorun1250.{json,md}`. PheronAgent 1.1.1 notarized archive, Apple M4 16 GB, macOS 27.3.1, test mode off, no mocks, 8.55 h (`30 769.7 s`).
+2. **Results:** pass@1 **114/194 (58.8 %)**; graded **114/131 (87.0 %)**; 17 fail; 63 `needs_review` (27 unattended `k=3` skipped, 23 auth/env missing, 8 approval cards, 1 `infra_error` `REAL-01`, 4 env-state).
+   - Core battery (168 blocks): **97/105 graded (92.4 %)**.
+   - Expertise Packs (26 blocks): **17/26 graded (65.4 %)** — up from **36.0 %** on 2026-12-18 (and up from 105 → 114 overall passes vs. 2026-12-23 `autorun1934`).
+3. **Audit:** All 114 passes were audited — **0 hallucinated passes**; 7 passes carry flags (`DP-19` `perplexity_tool` leak, 5 `generation_stop_length`, 1 `loop_signals`). Two fails (`L4-LIVE-03`, `EK-TOOL-45`) were false-fails caused by `CitationGrounding` artifacts.
+4. **Fixes after the run:** All 6 root causes (`perplexity_tool` leak, `MCPGateway` `PATH` + `[STOP]` fast-fail, `linear_tool` gap clarity, `DomainPackRegistry` section/budget rules, `CitationGrounding` empty `()` cleanup) are unit-tested (`58/58` passing) and awaiting live golden verification (Section 14.7).
+5. **Analysis:** `run_qwen3.5-9b-4bit_20261224_k1_autorun1250_analysis.md`.
+
 ## Version 16 — 2026-12-18
 
 **First published run of the 194-block dataset (k=1, exploratory — not certified). Its main finding is a defect: documents saved half-finished, two of them graded `pass`. The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
