@@ -2,6 +2,18 @@
 
 All notable changes to the methodology document are recorded here. Version numbers refer to the "Sürüm Geçmişi" table inside `METHODOLOGY_TR.md` itself — this file mirrors that table in English for readers who don't read the primary document end to end.
 
+## Version 18 — 2026-12-28
+
+**209-block exploratory run (`autorun1155`) on PheronAgent 1.1.2 with Expertise Packs rising from 65.4 % to 76.7 % graded pass rate. The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
+
+1. **Run:** `results/PheronAgent/run_qwen3.5-9b-4bit_20261228_k1_autorun1155.{json,md}`. PheronAgent 1.1.2 notarized archive (`263414b7c394`), Apple M4 16 GB, macOS 27.3.1, test mode off, no mocks, 9.16 h (`32 970.7 s`).
+2. **Results:** pass@1 **124/209 (59.3 %)**; graded **124/142 (87.3 %)**; clean pass@1 **110/209 (52.6 %)**; 18 fail; 67 `needs_review`.
+   - Core battery (177 blocks): **101/112 graded (90.2 %)**.
+   - Expertise Packs (32 blocks): **23/30 graded (76.7 %)** — up from **65.4 %** on 2026-12-24.
+3. **Honest audit:** 3 quality defects disclosed inside graded `pass` blocks (`DP-30` Turkish barista false pass, `DP-22` literal `\n` + `ThinkParser` mid-line truncation false pass, `EK-TOOL-97` overlapping Cycles render); no grade changed.
+4. **Fixes after the run:** `LanguageTutor` language-lock & Turkish `İ` normalization, `WriteFileTool.normalizeContent`, `ThinkParser.cleanForUI` line-anchoring, `ANSWER_CALL_CONFLICT` call recovery, `REAL-04`/`REAL-07`/`EK-TOOL-91`/`EK-TOOL-89` routing, Blender XY overlap warning, and Domain Pack guardrails — all unit-tested and awaiting live golden verification (Section 14.7).
+5. **Dataset & analysis:** `datasets/golden_dataset_209.json` and `run_qwen3.5-9b-4bit_20261228_k1_autorun1155_analysis.md`.
+
 ## Version 17 — 2026-12-24
 
 **194-block exploratory run (`autorun1250`) with Expertise Packs jumping from 36.0 % to 65.4 % graded pass rate and zero hallucinated passes. The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
