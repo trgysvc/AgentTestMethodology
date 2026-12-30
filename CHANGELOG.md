@@ -2,6 +2,17 @@
 
 All notable changes to the methodology document are recorded here. Version numbers refer to the "Sürüm Geçmişi" table inside `METHODOLOGY_TR.md` itself — this file mirrors that table in English for readers who don't read the primary document end to end.
 
+## Version 19 — 2026-12-29
+
+**209-block exploratory run (`autorun2022`) on PheronAgent 1.1.2 (`0a1356d`) reaching 90.9 % graded pass rate (130/143) and 75-minute faster runtime. The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
+
+1. **Run:** `results/PheronAgent/run_qwen3.5-9b-4bit_20261229_k1_autorun2022.{json,md}`. PheronAgent 1.1.2 notarized archive (`0a1356d`), Apple M4 16 GB, macOS 27.3.1, test mode off, no mocks, 7.91 h (`28 483.4 s`, down from `32 970.7 s`).
+2. **Results:** pass@1 **130/209 (62.2 %)**; graded **130/143 (90.9 %)**; clean pass@1 **111/209 (53.1 %)**; 13 fail; 66 `needs_review` (6 auth/API missing).
+   - Core battery (177 blocks): **105/111 graded (94.6 %)**.
+   - Expertise Packs (32 blocks): **25/32 graded (78.1 %)**.
+3. **Verified fixes & honest audit:** `DP-30` (natural B1 English barista dialogue), `DP-22` & `DP-20` (0 literal `\n`, 0 `\uXXXX` escapes, no `ThinkParser` truncation), `REAL-07`, `EK-TOOL-33`, `EK-TOOL-32`, `MT-01`, `REAL-04`, `L3-TOOL-12`, and `EK-FIT-02` all verified on disk/renders. `EK-TOOL-97` separated tabletop objects cleanly with mug handle, though 9B model embedded the gold sphere without a dark base and rendered the cylinder white instead of green (grade unchanged).
+4. **Remaining 13 fails & analysis:** `run_qwen3.5-9b-4bit_20261229_k1_autorun2022_analysis.md`.
+
 ## Version 18 — 2026-12-28
 
 **209-block exploratory run (`autorun1155`) on PheronAgent 1.1.2 with Expertise Packs rising from 65.4 % to 76.7 % graded pass rate. The certified snapshot is still `autorun1732` (k=5, 2026-09-08).**
